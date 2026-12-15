@@ -2,8 +2,8 @@ import base64,html
 from playwright.sync_api import sync_playwright
 E=html.escape
 F=lambda n:base64.b64encode(open('/home/claude/b/cairo/package/files/'+n,'rb').read()).decode()
-R=[("DARI TENDER CHICKEN BREAST 5 X 2 KG","C1 · C3 · C4 · C5 · C6 · C7",80893,82,"Easternpak 40,000 + Future 40,893",80000,85,"C3-D-4 (600) · C6-D-4 (200)"),
-("DARI TENDER CHICKEN BREAST PROFESSIONAL 2 KG","C2 · C7",25630,27,"Easternpak 12,475 + Future 13,155",24955,28,"C2-A-5 (300) · C7-B-1 (255)"),
+R=[("DARI TENDER CHICKEN BREAST 5 X 2 KG","C1 · C3 · C4 · C5 · C6 · C7",80893,82,"Easternpak 40,000 + Future 40,893",80000,85,"C3-D-4 (600) + C6-D-4 (200) = 800 ← المفروض 1,693 · ناقص 893"),
+("DARI TENDER CHICKEN BREAST PROFESSIONAL 2 KG","C2 · C7",25630,27,"Easternpak 12,475 + Future 13,155",25455,28,"C7-B-1 (255) ← المفروض 430 · ناقص 175"),
 ("DOUX TENDER CHICKEN BREAST 1 KG + 5 X 2 KG (مختلط)","C8",10855,11,"5×2KG 5,875 + 1KG 4,980",10855,12,"—"),
 ("DOUX CHEESY CHICKEN STRIPS 12 X 700 G","C9",10823,11,"5×1000+783 · 4×1000+1,040",10823,12,"C9-B-1 (995) محسوب، يُعدّ"),
 ("DOUX SPICY (HOT) STRIPS 700 G","C9",5540,6,"4×1000 · 1000+540",5540,6,"—"),
@@ -27,10 +27,10 @@ for i,(n,l,rq,rp,de,kq,kp,ch) in enumerate(R,1):
     d=kq-rq;tr+=rq;tk+=kq;st='ok' if abs(d)<=3 else 'short' if d<0 else 'over';ok+=st=='ok'
     lab={'ok':'✔ مطابق','short':'✖ ناقص','over':'▲ زيادة'}[st]
     rows.append(f'<tr class="{st}"><td>{i}</td><td class="n">{E(n)}</td><td>{l}</td><td class="q">{rq:,}</td><td>{rp}</td><td class="sm" dir="ltr" style="text-align:left">{de}</td><td class="q">{kq:,}</td><td>{kp}</td><td class="q d">{"0" if d==0 else f"{d:+,}"}</td><td class="s">{lab}</td><td class="sm">{ch}</td></tr>')
-assert (tr,tk)==(217182,213742)
+assert (tr,tk)==(217182,214242)
 nrows=''.join(f'<tr><td>{i}</td><td class="n">{n}</td><td class="q">{q:,}</td><td>{p}</td><td class="sm">غير موجود بنماذج C1–C15 · مطلوب تحديد موقعه</td></tr>' for i,(n,q,p) in enumerate(NOT,1))
 ff=''.join("@font-face{font-family:Cairo;font-weight:%d;src:url(data:font/woff2;base64,%s)%s}"%(w,F(f'cairo-{s}-{w}-normal.woff2'),';unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF' if s=='arabic' else '') for s in('latin','arabic') for w in(400,700))
-doc='<!DOCTYPE html><!-- VERSION: v03 | 2026-12-15 --><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>Zone C Gaps</title><style>'+ff+'''
+doc='<!DOCTYPE html><!-- VERSION: v04 | 2026-12-15 --><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>Zone C Gaps</title><style>'+ff+'''
 @page{size:A4 landscape;margin:8mm} *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Cairo,Arial;font-size:8.5pt;color:#111;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .hd{display:flex;align-items:center;gap:5mm;border-bottom:1mm solid #222;padding-bottom:2mm;margin-bottom:2.5mm}
@@ -56,4 +56,4 @@ tfoot{display:table-row-group} tfoot td{background:#d9e1f2;font-weight:700} h3{f
 <div class="nt">• C14 وC15 لم يُراجعا يوم 15/12، وأرقامهما من نماذج 14/12 · فرق حتى 3 كراتين محسوب مطابقاً.<br>• بالتات القص (المستوى D) تزيد عدد البالتات ولا تُعتبر فرقًا · الموزاريلا والجبن المبشور (مستودع B) خارج هذه المطابقة.</div>
 <div class="sig"><span>أعدها · Prepared: أحمد سادات</span><span>المراجع · Reviewer: <i></i></span><span>التوقيع · Signature: <i></i></span><span>التاريخ · Date: <i></i></span></div></body></html>'''
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);g=b.new_page();g.set_content(doc);g.evaluate('document.fonts.ready');g.wait_for_timeout(400);g.pdf(path='Zone_C_Shortages_Discrepancies_v03_2026-12-15.pdf',prefer_css_page_size=True,print_background=True);b.close()
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);g=b.new_page();g.set_content(doc);g.evaluate('document.fonts.ready');g.wait_for_timeout(400);g.pdf(path='Zone_C_Shortages_Discrepancies_v04_2026-12-15.pdf',prefer_css_page_size=True,print_background=True);b.close()
