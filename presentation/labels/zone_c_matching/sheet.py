@@ -1,26 +1,59 @@
-import base64
+import base64,html
 from playwright.sync_api import sync_playwright
-ff=''.join("@font-face{font-family:NA;font-weight:%d;src:url(data:font/woff2;base64,%s)}"%(w,base64.b64encode(open(f'/home/claude/b/package/files/noto-sans-arabic-arabic-{w}-normal.woff2','rb').read()).decode()) for w in (700,400))
-css=ff+'''@page{size:A4 landscape;margin:9mm}*{box-sizing:border-box;margin:0}body{font-family:"Liberation Sans",NA,sans-serif;font-size:11pt;line-height:1.3;color:#111;-webkit-print-color-adjust:exact}
-h1{font-size:17pt;background:#1f3a5f;color:#fff;padding:3mm 5mm;border-radius:2mm}p{margin:2.5mm 1mm;font-size:11pt}h2{font-size:13pt;margin:3.5mm 0 1.5mm;color:#1f3a5f;border-bottom:.6mm solid #1f3a5f;padding-bottom:1mm;break-after:avoid}
-table{width:100%;border-collapse:collapse}th{background:#dfe7f1;font-size:10.5pt}th,td{border:.3mm solid #666;padding:1.35mm 1.6mm;text-align:center;vertical-align:middle}tr{break-inside:avoid}td.l{text-align:right}td.e{direction:ltr;font-weight:700}td.b{width:30mm}section{padding:0 .5mm}td.num{white-space:nowrap}b.n{font-size:13pt;direction:ltr;display:inline-block}section+section{break-before:page}'''
-def tb(h,rows): return '<table><thead><tr>'+''.join(f'<th>{x}</th>' for x in h)+'</tr></thead><tbody>'+''.join('<tr>'+''.join(f'<td class="{"e" if i==en else "l" if i==ln else "num"}">{x}</td>' for i,x in enumerate(r))+'<td class="b"></td></tr>' for r,en,ln in rows)+'</tbody></table>'
-N=lambda x:f'<b class="n">{x}</b>'
-A=[('1','C1, C3–C7','DARI TENDER CHICKEN BREAST 5X2 KG','80,893','80,000',N('-893'),'عدّ C3-D-4 (600) وC6-D-4 (200) وC3-A-3 (العدد لم يُكتب، اعتُمد 1,000)'),
-('2','C2, C7','DARI TENDER BREAST PROFESSIONAL 2 KG','25,630','24,955',N('-675'),'عدّ C2-A-5 (300) وC7-B-1 (255) وC2-A-2 إلى A-4 (العدد لم يُكتب، اعتُمد 1,000)'),
-('3','C15','DOUX REGULAR STRIPS 12X700G','17,984','16,200',N('-1,784'),'ابحث عن البالتين المكسورين: 1,094 و890')]
-L=[('4','C14-D','LARGE SHRIMP PROFESSIONAL TAIL ON','3,200 / 7','2,495 / 6',N('-705'),'هل C14-C-4 (400) وC14-B-4 (333) هما Tail On؟'),
-('5','C14-C, B','LARGE SHRIMP PROFESSIONAL','4,936 / 5','5,533 / 8',N('+597'),'حدد الفرع لكل بالت في C وB، وعدّها'),
-('6','C14-A','LARGE SHRIMP PROFESSIONAL WITHOUT TAIL','4,983 / 5','5,000 / 5',N('+17'),'الفرع غير مكتوب في A · عدّ البالت المكسور (الاستلام 983)')]
-V=[('C9-B-1','CHEESY DOUX','995','محسوب من الاستلام، لم يُعدّ'),('C11-C-1 → C-4','NUGGETS DARI (عادي)','4×1,000','الصنف: عادي أم Professional؟ اقرأ المكتوب على الكرتون (وكذلك C11-B-1 وB-2)'),('C12-B-4','MEDIUM PROFESSIONAL','957','الورقة 975'),('C13-D-2','JUMBO TAIL ON','450','الورقة 426'),('C13-B-3','JUMBO PROFESSIONAL','1,000','البالت الخامس: أكد موقعه'),('C13-A-5','JUMBO WITHOUT TAIL','864','أكد موقعه'),('C13-B-1 وB-2','TAIL ON (مطبوع)','450 + 400','غير محسوبين: أكد أنهما فاضيان')]
-M=[('DARI TENDER CHICKEN BREAST 10X1 KG','8,550','9'),('DOUX CHICKEN NUGGETS 1 KG','4,822','5'),('DARI CHICKEN CUBES 12X700G','3,850','4'),('DOUX CHICKEN CUBES JUICY 12X700G','3,500','4'),('DARI BREADED SHRIMP REGULAR 12X750G','3,150','3'),('DOUX CHICKEN BURGER 12X660G','3,070','5')]
-H=['م','الموقع<br>Location','الصنف<br>Item','الاستلام<br>Received','الراك<br>Rack','الفرق<br>Diff','المطلوب غداً<br>Action','العدد الفعلي<br>Actual']
-h=f'''<!DOCTYPE html><!-- VERSION: v02 | 2026-12-15 --><html dir="rtl" lang="ar"><meta charset="utf-8"><style>{css}</style><body>
-<section><h1>ورقة الناقص والأخطاء – المنطقة C · Shortages &amp; Discrepancies</h1><p>بعد تعديلات 15/12/2026 · الاستلام حتى 06/12/2026 · <b>منتهي ومطابق (بفروق حتى 3 كراتين): C8 · C9 · C10 · C11 · C12 · C13</b> · صافي الناقص: <b>3,440</b> (أمس 6,365)</p>
-<h2>1) أصناف ناقصة · Short items</h2>{tb(H,[(r,2,6) for r in A])}
-<h2>2) راك C14 – Large Shrimp (لم يُراجع اليوم، الأرقام من ورقة 14/12 · كرتون / بالت)</h2>{tb(H,[(r,2,6) for r in L])}</section>
-<section><h2>3) أعداد ومواقع معتمدة، تُؤكد بالعدّ · Confirm by count</h2>{tb(['الموقع<br>Location','الصنف<br>Item','المسجل<br>Recorded','السبب<br>Reason','العدد الفعلي<br>Actual'],[(r,1,3) for r in V])}
-<h2>4) مستلمة وليس لها موقع في C1–C15 · Received, no location</h2>{tb(['الصنف<br>Item','الكراتين<br>Cartons','البالتات<br>Pallets','الموقع<br>Location'],[(r,0,9) for r in M])}</section></body></html>'''
-o='Zone_C_Shortages_Discrepancies_v02_2026-12-15'
+E=html.escape
+F=lambda n:base64.b64encode(open('/home/claude/b/cairo/package/files/'+n,'rb').read()).decode()
+R=[("DARI TENDER CHICKEN BREAST 5 X 2 KG","C1 · C3 · C4 · C5 · C6 · C7",80893,82,"Easternpak 40,000 + Future 40,893",80000,85,"C3-D-4 (600) · C6-D-4 (200)"),
+("DARI TENDER CHICKEN BREAST PROFESSIONAL 2 KG","C2 · C7",25630,27,"Easternpak 12,475 + Future 13,155",24955,28,"C2-A-5 (300) · C7-B-1 (255)"),
+("DOUX TENDER CHICKEN BREAST 1 KG + 5 X 2 KG (مختلط)","C8",10855,11,"5×2KG 5,875 + 1KG 4,980",10855,12,"—"),
+("DOUX CHEESY CHICKEN STRIPS 12 X 700 G","C9",10823,11,"5×1000+783 · 4×1000+1,040",10823,12,"C9-B-1 (995) محسوب، يُعدّ"),
+("DOUX SPICY (HOT) STRIPS 700 G","C9",5540,6,"4×1000 · 1000+540",5540,6,"—"),
+("DOUX EXTRA SPICY STRIPS 12 X 700 G","C10",5043,5,"4×1000+1,043",5043,5,"—"),
+("DARI CHICKEN STRIPS PROFESSIONAL 10 X 1 KG","C10",8500,9,"8×1000+500",8500,10,"—"),
+("DARI CHICKEN NUGGETS PRO 10 X 1 KG + DARI NUGGETS 1 KG","C11",10385,11,"Pro 5,500 + عادي 4,885 (4×1000+885)",10385,12,"—"),
+("DOUX CHICKEN NUGGETS 12 X 700 G","C11",3125,4,"—",3125,4,"—"),
+("DARI MEDIUM SHRIMP PROFESSIONAL","C12",4957,5,"3,000 · 1,957",4957,5,"C12-B-4 (957) · بالورقة 975"),
+("DARI MEDIUM SHRIMP PROFESSIONAL TAIL ON","C12",3075,7,"75+6×500",3075,7,"—"),
+("DARI MEDIUM SHRIMP PROFESSIONAL WITHOUT TAIL","C12",4150,4,"—",4152,5,"—"),
+("DARI JUMBO SHRIMP PROFESSIONAL","C13",4962,5,"4,962",4965,5,"موقع البالت الخامس (1,000)"),
+("DARI JUMBO SHRIMP PROFESSIONAL TAIL ON","C13",3275,7,"275+6×500",3275,8,"C13-D-2 (450) · بالورقة 426"),
+("DARI JUMBO SHRIMP PROFESSIONAL WITHOUT TAIL","C13",4866,5,"4×1000+866",4864,5,"موقع بالت 864"),
+("DARI LARGE SHRIMP PROFESSIONAL","C14",4936,5,"4,936",5533,8,"C14-C-4 (400) · C14-B-4 (333) · يُحدد النوع"),
+("DARI LARGE SHRIMP PROFESSIONAL TAIL ON","C14",3200,7,"200+6×500",2495,6,"C14-D-5 (495)"),
+("DARI LARGE SHRIMP PROFESSIONAL WITHOUT TAIL","C14",4983,5,"4,000 · 983",5000,5,"C14-A: بالت 983 مسجل 1,000"),
+("DOUX REGULAR CHICKEN STRIPS 12 X 700 G","C15",17984,18,"4×1000+1,094 · 12×1000+890",16200,17,"البالتين المكسورين 1,094 و890")]
+NOT=[("DARI TENDER CHICKEN BREAST 10 X 1 KG",8550,9),("DOUX CHICKEN NUGGETS 1 KG (Breaded)",4822,5),("DARI CHICKEN CUBES 12 X 700 G",3850,4),("DOUX CHICKEN CUBES JUICY 12 X 700 G",3500,4),("DARI BREADED SHRIMP REGULAR 12 X 750 G",3150,3),("DOUX CHICKEN BURGERS 12 X 660 G",3070,5)]
+rows=[];tr=tk=ok=0
+for i,(n,l,rq,rp,de,kq,kp,ch) in enumerate(R,1):
+    d=kq-rq;tr+=rq;tk+=kq;st='ok' if abs(d)<=3 else 'short' if d<0 else 'over';ok+=st=='ok'
+    lab={'ok':'✔ مطابق','short':'✖ ناقص','over':'▲ زيادة'}[st]
+    rows.append(f'<tr class="{st}"><td>{i}</td><td class="n">{E(n)}</td><td>{l}</td><td class="q">{rq:,}</td><td>{rp}</td><td class="sm" dir="ltr" style="text-align:left">{de}</td><td class="q">{kq:,}</td><td>{kp}</td><td class="q d">{"0" if d==0 else f"{d:+,}"}</td><td class="s">{lab}</td><td class="sm">{ch}</td></tr>')
+assert (tr,tk)==(217182,213742)
+nrows=''.join(f'<tr><td>{i}</td><td class="n">{n}</td><td class="q">{q:,}</td><td>{p}</td><td class="sm">غير موجود بنماذج C1–C15 · مطلوب تحديد موقعه</td></tr>' for i,(n,q,p) in enumerate(NOT,1))
+ff=''.join("@font-face{font-family:Cairo;font-weight:%d;src:url(data:font/woff2;base64,%s)%s}"%(w,F(f'cairo-{s}-{w}-normal.woff2'),';unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF' if s=='arabic' else '') for s in('latin','arabic') for w in(400,700))
+doc='<!DOCTYPE html><!-- VERSION: v03 | 2026-12-15 --><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>Zone C Gaps</title><style>'+ff+'''
+@page{size:A4 landscape;margin:8mm} *{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Cairo,Arial;font-size:8.5pt;color:#111;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.hd{display:flex;align-items:center;gap:5mm;border-bottom:1mm solid #222;padding-bottom:2mm;margin-bottom:2.5mm}
+.bd{background:#222;color:#fff;border-radius:2mm;padding:1mm 4mm;font-size:16pt;font-weight:700}
+h1{font-size:14pt} h2{font-size:8.5pt;font-weight:400;color:#444}
+.kp{display:flex;gap:3mm;margin-bottom:2.5mm} .kp div{flex:1;border:.4mm solid #222;border-radius:1.5mm;padding:1mm 3mm}
+.kp b{font-size:13pt;display:block;direction:ltr;text-align:right} .kp span{font-size:7pt;color:#444}
+body{padding:0 .4mm} table{width:100%;border-collapse:collapse} tr{break-inside:avoid} th,td{border:.3mm solid #777;padding:.8mm 1.2mm;text-align:center;vertical-align:middle}
+th{background:#1f3864;color:#fff;font-size:7.5pt;line-height:1.2} td.n{text-align:left;direction:ltr;font-weight:700;font-size:7.8pt}
+td.q{font-weight:700;font-size:9pt;white-space:nowrap} td.d{font-size:10pt;direction:ltr} td.sm{font-size:7pt;text-align:right}
+td.s{white-space:nowrap} tr.ok td.s{background:#c6efce;color:#006100;font-weight:700} tr.short td.s{background:#ffc7ce;color:#9c0006;font-weight:700} tr.over td.s{background:#ffeb9c;color:#7a5a00;font-weight:700}
+tr.short td.d{color:#9c0006} tr.over td.d{color:#7a5a00} tr.ok td.d{color:#006100}
+tfoot{display:table-row-group} tfoot td{background:#d9e1f2;font-weight:700} h3{font-size:10pt;margin:3mm 0 1.5mm;color:#1f3864}
+.nt{font-size:7.2pt;margin-top:2mm;line-height:1.5} .sig{display:flex;justify-content:space-between;margin-top:4mm;font-size:8pt} .sig i{display:inline-block;width:45mm;border-bottom:.3mm solid #555}
+</style></head><body>'''+f'''
+<div class="hd"><div class="bd">C1–C15</div><div><h1>ورقة الناقص والأخطاء – المنطقة C · مطابقة الاستلام مع الراكات</h1>
+<h2>Shortages &amp; discrepancies – Zone C · Received vs. on racks · المصدر: نماذج الراك اليدوية بعد تعديلات 15/12/2026 + ملف الاستلام 06/12/2026 · الحكم على الكرتون</h2></div></div>
+<div class="kp"><div><span>إجمالي المستلم · Received</span><b>{tr:,}</b></div><div><span>الموجود على الراكات · On racks</span><b>{tk:,}</b></div><div><span>الفرق الصافي · Net diff</span><b>{tk-tr:+,}</b></div><div><span>الأصناف المطابقة · Matched</span><b>{ok} / {len(R)}</b></div></div>
+<table><thead><tr><th>#</th><th>الصنف · Item</th><th>الراك</th><th>المستلم<br>كرتون</th><th>المستلم<br>بالت</th><th>تفصيل الاستلام</th><th>على الراك<br>كرتون</th><th>على الراك<br>بالت</th><th>الفرق<br>Diff</th><th>الحالة</th><th>المطلوب التأكد منه بالعد · Check</th></tr></thead>
+<tbody>{"".join(rows)}</tbody><tfoot><tr><td></td><td class="n">TOTAL · الإجمالي</td><td></td><td class="q">{tr:,}</td><td></td><td></td><td class="q">{tk:,}</td><td></td><td class="q d">{tk-tr:+,}</td><td></td><td></td></tr></tfoot></table>
+<h3>أصناف مستلمة غير موجودة في نماذج الراكات C1–C15</h3>
+<table><thead><tr><th>#</th><th>الصنف · Item</th><th>المستلم كرتون</th><th>بالت</th><th>ملاحظة</th></tr></thead><tbody>{nrows}</tbody></table>
+<div class="nt">• C14 وC15 لم يُراجعا يوم 15/12، وأرقامهما من نماذج 14/12 · فرق حتى 3 كراتين محسوب مطابقاً.<br>• بالتات القص (المستوى D) تزيد عدد البالتات ولا تُعتبر فرقًا · الموزاريلا والجبن المبشور (مستودع B) خارج هذه المطابقة.</div>
+<div class="sig"><span>أعدها · Prepared: أحمد سادات</span><span>المراجع · Reviewer: <i></i></span><span>التوقيع · Signature: <i></i></span><span>التاريخ · Date: <i></i></span></div></body></html>'''
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);g=b.new_page();g.set_content(h);g.evaluate('document.fonts.ready');g.pdf(path=o+'.pdf',prefer_css_page_size=True,print_background=True);b.close()
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);g=b.new_page();g.set_content(doc);g.evaluate('document.fonts.ready');g.wait_for_timeout(400);g.pdf(path='Zone_C_Shortages_Discrepancies_v03_2026-12-15.pdf',prefer_css_page_size=True,print_background=True);b.close()
