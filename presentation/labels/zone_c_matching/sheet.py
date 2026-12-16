@@ -20,17 +20,26 @@ R=[("DARI TENDER CHICKEN BREAST 5 X 2 KG","C1 · C3 · C4 · C5 · C6 · C7",808
 ("DARI LARGE SHRIMP PROFESSIONAL","C14",4936,5,"4,936",4933,7,"جرد 16/12 · موقع بالت 600"),
 ("DARI LARGE SHRIMP PROFESSIONAL TAIL ON","C14",3200,7,"200+6×500",3215,8,"أعد عدّ بالت <b>415</b>: لو 400 يطابق<br>حدد موقع البالت الثامن (400)"),
 ("DARI LARGE SHRIMP PROFESSIONAL WITHOUT TAIL","C14",4983,5,"4,000 · 983",5000,5,"C14-A: لم يُعدّ · بالت 983 مسجل 1,000"),
-("DOUX REGULAR CHICKEN STRIPS 12 X 700 G","C15",17984,18,"4×1000+1,094 · 12×1000+890",16200,17,"البالتين المكسورين 1,094 و890")]
-NOT=[("DARI TENDER CHICKEN BREAST 10 X 1 KG",8550,9),("DOUX CHICKEN NUGGETS 1 KG (Breaded)",4822,5),("DARI CHICKEN CUBES 12 X 700 G",3850,4),("DOUX CHICKEN CUBES JUICY 12 X 700 G",3500,4),("DARI BREADED SHRIMP REGULAR 12 X 750 G",3150,3),("DOUX CHICKEN BURGERS 12 X 660 G",3070,5)]
+("DOUX REGULAR CHICKEN STRIPS 12 X 700 G","C15",17984,18,"4×1000+1,094 · 12×1000+890",16200,17,"البالتين المكسورين 1,094 و890"),
+("DARI SHREDDED CHEESE 4 X 900 G","B20",13730,23,"Easternpak 8,600 + Future 5,130",13755,28,"أعد عدّ <bdi>B20-A-1 (725)</bdi>"),
+("DARI SHREDDED MOZZARELLA 5 X 2 KG","B18",11130,16,"Easternpak 4,100 + Future 7,030",11916,19,"عدّ بالتات الـ <b>800</b> في <bdi>B18-B / C / D</bdi>: لو اثنان منها 400 يصير الفرق <bdi dir=ltr>−14</bdi>"),
+("DARI SHREDDED MOZZARELLA 20 X 180 G","B17",7553,11,"Easternpak 3,000 + Future 4,553",7600,14,"أعد عدّ <bdi>B17-D-3 / D-4 / D-5 (400)</bdi>"),
+("DARI SHREDDED CHEESE 8 X 450 G","B19",9200,14,"Easternpak 4,250 + Future 4,950",8925,17,"عدّ البالت <b>600</b> في <bdi>B19-C</bdi> و <bdi>B19-B-1 (325)</bdi>"),
+("DARI CHICKEN CUBES 12 X 700 G","B14",3850,4,"—",3900,5,"عدّ <bdi>B14-D-4 (700)</bdi><br><bdi>B14-C-2 (500)</bdi> لم يُحسب: موجود؟ وما صنفه؟"),
+("DOUX CHICKEN CUBES JUICY 12 X 700 G","B14",3500,4,"—",3550,5,"<bdi>B14-C-1 (400)</bdi>: DOUX أم DARI؟ · عدّ <bdi>E-4 (750)</bdi>"),
+("DOUX CHICKEN TENDERS 1 KG (Breaded)","—",4822,5,"بالسند: CHICKEN NUGGETS",4822,8,"حدد الموقع"),
+("DARI BREADED SHRIMP REGULAR 12 X 750 G","—",3150,3,"2×1000+1,150",3150,3,"حدد الموقع"),
+("DOUX CHICKEN BURGERS 12 X 660 G","—",3070,5,"4×600+670",3070,5,"حدد الموقع")]
+NOT=[("DARI TENDER CHICKEN BREAST 10 X 1 KG",8550,9)]
 rows=[];tr=tk=ok=0
 for i,(n,l,rq,rp,de,kq,kp,ch) in enumerate(R,1):
     d=kq-rq;tr+=rq;tk+=kq;st='ok' if abs(d)<=3 else 'short' if d<0 else 'over';ok+=st=='ok'
     lab={'ok':'✔ مطابق','short':'✖ ناقص','over':'▲ زيادة'}[st]
     rows.append(f'<tr class="{st}"><td>{i}</td><td class="n">{E(n)}</td><td>{l}</td><td class="q">{rq:,}</td><td>{rp}</td><td class="sm" dir="ltr" style="text-align:left">{de}</td><td class="q">{kq:,}</td><td>{kp}</td><td class="q d">{"0" if d==0 else f"{d:+,}"}</td><td class="s">{lab}</td><td class="sm">{ch}</td></tr>')
-assert (tr,tk)==(217182,214362)
-nrows=''.join(f'<tr><td>{i}</td><td class="n">{n}</td><td class="q">{q:,}</td><td>{p}</td><td class="sm">غير موجود بنماذج C1–C15 · مطلوب تحديد موقعه</td></tr>' for i,(n,q,p) in enumerate(NOT,1))
+assert (tr,tk)==(277187,275050)
+nrows=''.join(f'<tr><td>{i}</td><td class="n">{n}</td><td class="q">{q:,}</td><td>{p}</td><td class="sm">لم يُعدّ بعد · تفصيل الاستلام <bdi>8×1000 + 550</bdi> · مطلوب العدّ وتحديد الموقع</td></tr>' for i,(n,q,p) in enumerate(NOT,1))
 ff=''.join("@font-face{font-family:Cairo;font-weight:%d;src:url(data:font/woff2;base64,%s)%s}"%(w,F(f'cairo-{s}-{w}-normal.woff2'),';unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF' if s=='arabic' else '') for s in('latin','arabic') for w in(400,700))
-doc='<!DOCTYPE html><!-- VERSION: v06 | 2026-12-16 --><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>Zone C Gaps</title><style>'+ff+'''
+doc='<!DOCTYPE html><!-- VERSION: v07 | 2026-12-16 --><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>Zone C Gaps</title><style>'+ff+'''
 @page{size:A4 landscape;margin:8mm} *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Cairo,Arial;font-size:8.5pt;color:#111;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .hd{display:flex;align-items:center;gap:5mm;border-bottom:1mm solid #222;padding-bottom:2mm;margin-bottom:2.5mm}
@@ -46,14 +55,14 @@ tr.short td.d{color:#9c0006} tr.over td.d{color:#7a5a00} tr.ok td.d{color:#00610
 tfoot{display:table-row-group} tfoot td{background:#d9e1f2;font-weight:700} h3{font-size:10pt;margin:3mm 0 1.5mm;color:#1f3864}
 .nt{font-size:7.2pt;margin-top:2mm;line-height:1.5} .sig{display:flex;justify-content:space-between;margin-top:4mm;font-size:8pt} .sig i{display:inline-block;width:45mm;border-bottom:.3mm solid #555}
 </style></head><body>'''+f'''
-<div class="hd"><div class="bd">C1–C15</div><div><h1>ورقة الناقص والأخطاء – المنطقة C · مطابقة الاستلام مع الراكات</h1>
-<h2>Shortages &amp; discrepancies – Zone C · Received vs. on racks · المصدر: نماذج الراك اليدوية بعد جرد 16/12/2026 + ملف الاستلام 06/12/2026 · الحكم على الكرتون</h2></div></div>
+<div class="hd"><div class="bd">C · B</div><div><h1>ورقة الناقص والأخطاء – المنطقتان C وB · مطابقة الاستلام مع الراكات</h1>
+<h2>Shortages &amp; discrepancies – Zones C &amp; B · Received vs. on racks · المصدر: نماذج الراك اليدوية بعد جرد 16/12/2026 + ملف الاستلام 06/12/2026 · الحكم على الكرتون</h2></div></div>
 <div class="kp"><div><span>إجمالي المستلم · Received</span><b>{tr:,}</b></div><div><span>الموجود على الراكات · On racks</span><b>{tk:,}</b></div><div><span>الفرق الصافي · Net diff</span><b>{tk-tr:+,}</b></div><div><span>الأصناف المطابقة · Matched</span><b>{ok} / {len(R)}</b></div></div>
 <table><thead><tr><th>#</th><th>الصنف · Item</th><th>الراك</th><th>المستلم<br>كرتون</th><th>المستلم<br>بالت</th><th>تفصيل الاستلام</th><th>على الراك<br>كرتون</th><th>على الراك<br>بالت</th><th>الفرق<br>Diff</th><th>الحالة</th><th>المطلوب التأكد منه بالعد · Check</th></tr></thead>
 <tbody>{"".join(rows)}</tbody><tfoot><tr><td></td><td class="n">TOTAL · الإجمالي</td><td></td><td class="q">{tr:,}</td><td></td><td></td><td class="q">{tk:,}</td><td></td><td class="q d">{tk-tr:+,}</td><td></td><td></td></tr></tfoot></table>
-<h3>أصناف مستلمة غير موجودة في نماذج الراكات C1–C15</h3>
+<h3>أصناف مستلمة لم تُعدّ بعد (خارج الإجمالي)</h3>
 <table><thead><tr><th>#</th><th>الصنف · Item</th><th>المستلم كرتون</th><th>بالت</th><th>ملاحظة</th></tr></thead><tbody>{nrows}</tbody></table>
-<div class="nt">• <bdi>C14 Professional</bdi> و <bdi>C14 Tail On</bdi> من جرد 16/12 · <bdi>C14 Without Tail</bdi> و <bdi>C15</bdi> لم يُراجعا، وأرقامهما من نماذج 14/12 · فرق حتى 3 كراتين محسوب مطابقاً.<br>• بالتات القص (المستوى D) تزيد عدد البالتات ولا تُعتبر فرقًا · الموزاريلا والجبن المبشور (مستودع B) خارج هذه المطابقة.</div>
+<div class="nt">• <bdi>C14 Professional</bdi> و <bdi>C14 Tail On</bdi> من جرد 16/12 · <bdi>C14 Without Tail</bdi> و <bdi>C15</bdi> لم يُراجعا، وأرقامهما من نماذج 14/12 · فرق حتى 3 كراتين محسوب مطابقاً.<br>• بالتات القص (المستوى D) تزيد عدد البالتات ولا تُعتبر فرقًا · أعداد <bdi>B14</bdi> و <bdi>B17–B20</bdi> من ورقة الإجمالي 16/12.</div>
 <div class="sig"><span>أعدها · Prepared: أحمد سادات</span><span>المراجع · Reviewer: <i></i></span><span>التوقيع · Signature: <i></i></span><span>التاريخ · Date: <i></i></span></div></body></html>'''
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);g=b.new_page();g.set_content(doc);g.evaluate('document.fonts.ready');g.wait_for_timeout(400);g.pdf(path='Zone_C_Shortages_Discrepancies_v06_2026-12-16.pdf',prefer_css_page_size=True,print_background=True);b.close()
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);g=b.new_page();g.set_content(doc);g.evaluate('document.fonts.ready');g.wait_for_timeout(400);g.pdf(path='Zone_C_B_Shortages_Discrepancies_v07_2026-12-16.pdf',prefer_css_page_size=True,print_background=True);b.close()

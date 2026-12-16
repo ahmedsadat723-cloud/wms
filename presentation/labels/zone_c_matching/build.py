@@ -48,9 +48,25 @@ lv('C14','B',LP,[800,800,800,333])
 lv('C14','A',LW,[K]*5,n={5:'من ورقة 14/12 – لم يُعدّ في جرد 16/12 (بالاستلام بالت 983، وموقعه يُؤكد)'})
 NR='من ورقة 14/12 – لم يُراجع بعد'
 lv('C15','D',RS,[800]*4,n={1:NR});lv('C15','C',RS,[K]*4,n={1:NR});lv('C15','B',RS,[K]*4,n={1:NR});lv('C15','A',RS,[K]*5,n={1:NR})
-REC=[(T,40000,40893,82,'بالت ناقص 893: يُبحث عنه في C7 (B-2 وB-3 وB-4 وA-4 وA-5)، وإن لم يوجد يُعدّ C6-D-4 (200) وC3-D-4 (600)'),(P,12475,13155,27,'يُعدّ C7-B-1: المسجل 255، والمفروض 430'),(DM,5875,4980,11,'الحجمان متداخلان في C8 – المطابقة على الإجمالي'),(CZ,0,10823,11,'12 بالت بعد القص'),(SP,0,5540,6,''),(ST,8500,0,9,''),(XS,0,5043,5,''),(NP,5500,0,6,''),(NG,0,4885,5,''),(DN,3125,0,4,''),(MP,0,4957,5,''),(MT,3075,0,7,''),(MW,0,4150,4,'فرق +2 مقبول (أحمد 15/12)'),(JP,0,4962,5,'فرق +3 مقبول'),(JT,3275,0,7,''),(JW,0,4866,5,'فرق -2 مقبول'),(LP,0,4936,5,'جرد 16/12 · فرق -3 مقبول'),(LT,3200,0,7,'جرد 16/12 · يُعاد عدّ بالت 415: لو 400 يطابق تماماً'),(LW,0,4983,5,'من ورقة 14/12 · يُعدّ البالت المكسور (بالاستلام 983)'),(RS,12890,5094,18,'من ورقة 14/12 · البالتان المكسوران 1,094 و890 غير ظاهرين')]
-assert sum(r[4] for r in rows)==214362 and len(rows)==246
-assert len({r[:3] for r in rows})==246
+S9='SHREDDED CHEESE DARI 4X900G';S2='SHREDDED MOZZARELLA DARI 5X2 KG';S1='SHREDDED MOZZARELLA DARI 20X180G';S4='SHREDDED CHEESE DARI 8X450G'
+CD='CHICKEN CUBES DARI 12X700G';CX='CHICKEN CUBES JUICY DOUX 12X700G';TE='CHICKEN TENDERS DOUX 1 KG (BREADED)';BS='BREADED SHRIMP REGULAR DARI 12X750G';BG='CHICKEN BURGERS DOUX 12X660G'
+lv('B14','E',CX,[800,800,800,750]);lv('B14','D',CD,[800,800,800,700],n={4:'يُعاد عدّه (زيادة الصنف 50)'})
+lv('B14','C',CX,[400],n={1:'بنموذج الراك DARI – حُسب DOUX حسب ورقة الإجمالي 16/12، يُؤكد · وبالت C-2 (500) بالنموذج فقط: لم يُحسب'});lv('B14','B',CD,[800])
+lv('B17','E',S1,[400]*6);lv('B17','D',S1,[800,800,400,400,400],n={i:'يُعاد عدّه (زيادة الصنف 47)' for i in(3,4,5)});lv('B17','C',S1,[800]*3)
+N8='يُعاد عدّه: الأرجح أن بالتين من الـ 800 بالراك هما 400'
+lv('B18','E',S2,[400]*6);lv('B18','D',S2,[800,800,800,600,600],n={1:N8,2:N8,3:N8});lv('B18','C',S2,[800]*4,n={i:N8 for i in range(1,5)})
+lv('B18','B',S2,[800,800,800,316],n={1:N8,2:N8,3:N8,4:'316 من ورقة الإجمالي 16/12 (بنموذج الراك 300)'})
+lv('B19','E',S4,[400]*6);lv('B19','D',S4,[800,400,400,400,400],n={1:'اسم المستوى مُعدّل بالقلم: المطبوع C وهو D'})
+lv('B19','C',S4,[800,800,800,800,600],n={1:'اسم المستوى مُعدّل بالقلم: المطبوع D وهو C',5:'600 من ورقة الإجمالي 16/12 (بنموذج الراك 5×800) – العدد والموقع يُؤكدان'});lv('B19','B',S4,[325],n={1:'يُعاد عدّه'})
+for l in 'EDC': lv('B20',l,S9,[400]*6)
+lv('B20','B',S9,[800,800,400,400,400]);lv('B20','A',S9,[725,800,630,800,800],n={1:'العدد مُعدّل بالنموذج – 725 من ورقة الإجمالي 16/12، يُعاد عدّه'})
+NL='جرد 16/12 – الموقع يُحدد لاحقاً'
+for it,q in((TE,[700]*5+[622,600,100]),(BS,[K,K,1150]),(BG,[600]*4+[670])): lv('بدون موقع',it,it,q,n={i:NL for i in range(1,9)})
+REC=[(T,40000,40893,82,'بالت ناقص 893: يُبحث عنه في C7 (B-2 وB-3 وB-4 وA-4 وA-5)، وإن لم يوجد يُعدّ C6-D-4 (200) وC3-D-4 (600)'),(P,12475,13155,27,'يُعدّ C7-B-1: المسجل 255، والمفروض 430'),(DM,5875,4980,11,'الحجمان متداخلان في C8 – المطابقة على الإجمالي'),(CZ,0,10823,11,'12 بالت بعد القص'),(SP,0,5540,6,''),(ST,8500,0,9,''),(XS,0,5043,5,''),(NP,5500,0,6,''),(NG,0,4885,5,''),(DN,3125,0,4,''),(MP,0,4957,5,''),(MT,3075,0,7,''),(MW,0,4150,4,'فرق +2 مقبول (أحمد 15/12)'),(JP,0,4962,5,'فرق +3 مقبول'),(JT,3275,0,7,''),(JW,0,4866,5,'فرق -2 مقبول'),(LP,0,4936,5,'جرد 16/12 · فرق -3 مقبول'),(LT,3200,0,7,'جرد 16/12 · يُعاد عدّ بالت 415: لو 400 يطابق تماماً'),(LW,0,4983,5,'من ورقة 14/12 · يُعدّ البالت المكسور (بالاستلام 983)'),(RS,12890,5094,18,'من ورقة 14/12 · البالتان المكسوران 1,094 و890 غير ظاهرين'),
+(S9,8600,5130,23,'B20 · يُعاد عدّ A-1 (725)'),(S2,4100,7030,16,'B18 · يُعاد عدّ بالتات الـ 800: لو اثنان منها 400 يصير الفرق -14'),(S1,3000,4553,11,'B17 · يُعاد عدّ D-3 وD-4 وD-5'),(S4,4250,4950,14,'B19 · يُعدّ البالت 600 في C والبالت 325 في B-1'),
+(CD,3850,0,4,'B14 · بالت C-2 (500) بالنموذج فقط ولم يُحسب – يُؤكد'),(CX,3500,0,4,'B14 · يُؤكد صنف C-1 (400)'),(TE,0,4822,5,'بالسند: CHICKEN NUGGETS DOUX 1 KG · بدون موقع'),(BS,3150,0,3,'بدون موقع'),(BG,3070,0,5,'بدون موقع')]
+assert sum(r[4] for r in rows)==275050 and len(rows)==350
+assert len({r[:3] for r in rows})==350
 wb=openpyxl.Workbook();F='Arial';th=Side(style='thin',color='B7C0CE');B=Border(th,th,th,th);C=Alignment('center','center',wrap_text=True)
 def title(ws,a,b,n):
     ws.sheet_view.rightToLeft=True;ws.sheet_view.showGridLines=False
@@ -70,17 +86,17 @@ def cf(ws,rg,a):
 def page(ws):
     ws.page_setup.orientation='landscape';ws.page_setup.paperSize=9;ws.page_setup.fitToWidth=1;ws.page_setup.fitToHeight=0;ws.sheet_properties.pageSetUpPr=openpyxl.worksheet.properties.PageSetupProperties(fitToPage=True)
 ws=wb.active;ws.title='التسكين Pallets'
-title(ws,'تسكين البالتات – المنطقة C (C1–C15) · Pallet locations','املأ الخانة الصفراء بالعدد الفعلي عند الجرد (مثال: 800) والفرق والحالة يتحسبوا تلقائياً · المصدر: أوراق تسجيل الراك 14/12 وتعديلات 15/12 وجرد 16/12/2026',9)
+title(ws,'تسكين البالتات – المنطقتان C وB (C1–C15 · B14 · B17–B20) · Pallet locations','املأ الخانة الصفراء بالعدد الفعلي عند الجرد (مثال: 800) والفرق والحالة يتحسبوا تلقائياً · المصدر: أوراق تسجيل الراك 14/12 وتعديلات 15/12 وجرد 16/12/2026',9)
 head(ws,3,['م\n#','الموقع\nLocation','الراك\nRack','الصنف\nItem','الكراتين\nCartons','الجرد الفعلي\nPhysical','الفرق\nDiff','الحالة\nStatus','ملاحظات\nNotes'])
 for i,r in enumerate(rows,4):
-    put(ws,i,[i-3,f'{r[0]}-{r[1]}-{r[2]}',r[0],r[3],r[4],None,f'=IF(F{i}="","",F{i}-E{i})',f'=IF(F{i}="","لم يُجرد",IF(F{i}=E{i},"✔ مطابق","✖ غير مطابق"))',r[5] or None],fill='EEF3F9' if int(r[0][1:])%2 else None)
+    put(ws,i,[i-3,(r[0] if r[0]=='بدون موقع' else f'{r[0]}-{r[1]}-{r[2]}'),r[0],r[3],r[4],None,f'=IF(F{i}="","",F{i}-E{i})',f'=IF(F{i}="","لم يُجرد",IF(F{i}=E{i},"✔ مطابق","✖ غير مطابق"))',r[5] or None],fill='EEF3F9' if r[0][1:].isdigit() and int(r[0][1:])%2 else None)
     ws.cell(i,6).fill=PatternFill('solid',fgColor='FFF2CC')
 L=len(rows)+3;put(ws,L+1,['الإجمالي · Total',None,None,None,f'=SUM(E4:E{L})',f'=SUM(F4:F{L})',None,None,None],True,'D9E1F2')
 cf(ws,f'H4:H{L}','H4');dv=DataValidation(type='whole',operator='between',formula1='0',formula2='5000',allow_blank=True);ws.add_data_validation(dv);dv.add(f'F4:F{L}')
 ws.freeze_panes='A4';ws.auto_filter.ref=f'A3:I{L}';ws.print_title_rows='3:3';page(ws)
 for c,w in zip('ABCDEFGHI',(16,12,8,50,11,13,10,15,46)):ws.column_dimensions[c].width=w
 m=wb.create_sheet('المطابقة Matching')
-title(m,'مطابقة الاستلام مع الراكات – المنطقة C (C1–C15) · Receiving vs Racks','الاستلام: ملف Receiving_Details_AreaC_2026-12-06 · الحكم على الكرتون، وعدد البالتات يختلف بسبب القص',11)
+title(m,'مطابقة الاستلام مع الراكات – المنطقتان C وB (C1–C15 · B14 · B17–B20) · Receiving vs Racks','الاستلام: ملف Receiving_Details_AreaC_2026-12-06 · الحكم على الكرتون، وعدد البالتات يختلف بسبب القص',11)
 head(m,3,['الصنف\nItem','استلام Easternpak\nكرتون','استلام Future\nكرتون','إجمالي الاستلام\nكرتون','بالتات الاستلام\nPallets','كراتين الراك\nRack cartons','بالتات الراك\nRack pallets','فرق الكرتون\nDiff','فرق البالت\nPallet diff','الحالة\nStatus','ملاحظات\nNotes'])
 S="'التسكين Pallets'!"
 for i,(n,e,f,p,t) in enumerate(REC,4):
@@ -89,9 +105,11 @@ for i,(n,e,f,p,t) in enumerate(REC,4):
 e=3+len(REC);put(m,e+1,['الإجمالي · Total']+[f'=SUM({c}4:{c}{e})' for c in 'BCDEFGHI']+[None,None],True,'D9E1F2')
 for c in 'HI':m[f'{c}{e+1}'].number_format='+#,##0;-#,##0;0'
 cf(m,f'J4:J{e}','J4')
-q=e+4;head(m,q-1,['الراك\nRack','البالتات\nPallets','الكراتين\nCartons'])
-for i in range(1,16):
-    r=q+i-1;put(m,r,[f'C{i}',f'=COUNTIFS({S}$C$4:$C${L},A{r})',f'=SUMIFS({S}$E$4:$E${L},{S}$C$4:$C${L},A{r})'])
-put(m,q+15,['الإجمالي · Total',f'=SUM(B{q}:B{q+14})',f'=SUM(C{q}:C{q+14})'],True,'D9E1F2')
+q=e+5;head(m,q-1,['الراك\nRack','البالتات\nPallets','الكراتين\nCartons'])
+RK=[f'C{i}' for i in range(1,16)]+['B14','B17','B18','B19','B20','بدون موقع']
+for i,rk in enumerate(RK,1):
+    r=q+i-1;put(m,r,[rk,f'=COUNTIFS({S}$C$4:$C${L},A{r})',f'=SUMIFS({S}$E$4:$E${L},{S}$C$4:$C${L},A{r})'])
+put(m,q+21,['الإجمالي · Total',f'=SUM(B{q}:B{q+20})',f'=SUM(C{q}:C{q+20})'],True,'D9E1F2')
 for c,w in zip('ABCDEFGHIJK',(50,17,15,15,14,14,14,13,12,14,42)):m.column_dimensions[c].width=w
-m.freeze_panes='A4';page(m);wb.save('Zone_C_Pallets_Matching_2026-12-16.xlsx')
+put(m,e+2,['DARI TENDER CHICKEN BREAST 10X1 KG',8550,0,8550,9,None,None,None,None,'لم يُعدّ بعد','خارج الإجمالي حتى يُعدّ'],fill='FFF2CC')
+m.freeze_panes='A4';page(m);wb.save('Zone_C_B_Pallets_Matching_2026-12-16.xlsx')
