@@ -16,7 +16,7 @@ R=[("DARI TENDER CHICKEN BREAST 5 X 2 KG","C1 · C3 · C4 · C5 · C6 · C7",808
 ("DARI MEDIUM SHRIMP PROFESSIONAL WITHOUT TAIL","C12",4150,4,"—",4152,5,"—"),
 ("DARI JUMBO SHRIMP PROFESSIONAL","C13",4962,5,"4,962",4965,5,"موقع البالت الخامس (1,000)"),
 ("DARI JUMBO SHRIMP PROFESSIONAL TAIL ON","C13",3275,7,"275+6×500",3275,8,"C13-D-2 (450) · بالورقة 426"),
-("DARI JUMBO SHRIMP PROFESSIONAL WITHOUT TAIL","C13",4866,5,"4×1000+866",4864,5,"موقع بالت 864"),
+("DARI JUMBO SHRIMP PROFESSIONAL WITHOUT TAIL","C13",4866,5,"4×1000+866",4867,5,"موقع بالت 867"),
 ("DARI LARGE SHRIMP PROFESSIONAL","C14",4936,5,"4,936",4933,7,"جرد 16/12 · موقع بالت 600"),
 ("DARI LARGE SHRIMP PROFESSIONAL TAIL ON","C14",3200,7,"200+6×500",3215,8,"أعد عدّ بالت <b>415</b>: لو 400 يطابق<br>حدد موقع البالت الثامن (400)"),
 ("DARI LARGE SHRIMP PROFESSIONAL WITHOUT TAIL","C14",4983,5,"4,000 · 983",5000,5,"C14-A: لم يُعدّ · بالت 983 مسجل 1,000"),
@@ -36,10 +36,10 @@ for i,(n,l,rq,rp,de,kq,kp,ch) in enumerate(R,1):
     d=kq-rq;tr+=rq;tk+=kq;st='ok' if abs(d)<=3 else 'short' if d<0 else 'over';ok+=st=='ok'
     lab={'ok':'✔ مطابق','short':'✖ ناقص','over':'▲ زيادة'}[st]
     rows.append(f'<tr class="{st}"><td>{i}</td><td class="n">{E(n)}</td><td>{l}</td><td class="q">{rq:,}</td><td>{rp}</td><td class="sm" dir="ltr" style="text-align:left">{de}</td><td class="q">{kq:,}</td><td>{kp}</td><td class="q d">{"0" if d==0 else f"{d:+,}"}</td><td class="s">{lab}</td><td class="sm">{ch}</td></tr>')
-assert (tr,tk)==(277187,275050)
+assert (tr,tk)==(277187,275053)
 nrows=''.join(f'<tr><td>{i}</td><td class="n">{n}</td><td class="q">{q:,}</td><td>{p}</td><td class="sm">لم يُعدّ بعد · تفصيل الاستلام <bdi>8×1000 + 550</bdi> · مطلوب العدّ وتحديد الموقع</td></tr>' for i,(n,q,p) in enumerate(NOT,1))
 ff=''.join("@font-face{font-family:Cairo;font-weight:%d;src:url(data:font/woff2;base64,%s)%s}"%(w,F(f'cairo-{s}-{w}-normal.woff2'),';unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF' if s=='arabic' else '') for s in('latin','arabic') for w in(400,700))
-doc='<!DOCTYPE html><!-- VERSION: v07 | 2026-12-16 --><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>Zone C Gaps</title><style>'+ff+'''
+doc='<!DOCTYPE html><!-- VERSION: v08 | 2026-12-16 --><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>Zone C Gaps</title><style>'+ff+'''
 @page{size:A4 landscape;margin:8mm} *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Cairo,Arial;font-size:8.5pt;color:#111;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .hd{display:flex;align-items:center;gap:5mm;border-bottom:1mm solid #222;padding-bottom:2mm;margin-bottom:2.5mm}
@@ -65,4 +65,4 @@ tfoot{display:table-row-group} tfoot td{background:#d9e1f2;font-weight:700} h3{f
 <div class="nt">• <bdi>C14 Professional</bdi> و <bdi>C14 Tail On</bdi> من جرد 16/12 · <bdi>C14 Without Tail</bdi> و <bdi>C15</bdi> لم يُراجعا، وأرقامهما من نماذج 14/12 · فرق حتى 3 كراتين محسوب مطابقاً.<br>• بالتات القص (المستوى D) تزيد عدد البالتات ولا تُعتبر فرقًا · أعداد <bdi>B14</bdi> و <bdi>B17–B20</bdi> من ورقة الإجمالي 16/12.</div>
 <div class="sig"><span>أعدها · Prepared: أحمد سادات</span><span>المراجع · Reviewer: <i></i></span><span>التوقيع · Signature: <i></i></span><span>التاريخ · Date: <i></i></span></div></body></html>'''
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);g=b.new_page();g.set_content(doc);g.evaluate('document.fonts.ready');g.wait_for_timeout(400);g.pdf(path='Zone_C_B_Shortages_Discrepancies_v07_2026-12-16.pdf',prefer_css_page_size=True,print_background=True);b.close()
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);g=b.new_page();g.set_content(doc);g.evaluate('document.fonts.ready');g.wait_for_timeout(400);g.pdf(path='Zone_C_B_Shortages_Discrepancies_v08_2026-12-16.pdf',prefer_css_page_size=True,print_background=True);b.close()
