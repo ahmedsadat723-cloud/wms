@@ -7,7 +7,7 @@ FONTS+=''.join(f"@font-face{{font-family:NotoAr;font-weight:{w};src:url(data:fon
 BASE=open('base.css').read()
 # slot: (cartons, item, prio) ; prio 1 = most likely error, 2 = possible, 0 = other item, None empty
 K=1000
-B19={'E':[(400,IT,2)]*6,'D':[(400,IT,2)]*4+[(800,IT,2),(250,IT,2)],'C':[(800,IT,2)]*4+[(600,IT,1.5)],'B':[(325,IT,1)],'A':[]}
+B19={'E':[(400,IT,2)]*6,'D':[(800,IT,2)]+[(400,IT,2)]*4+[(250,IT,2)],'C':[(800,IT,2)]*4+[(600,IT,1.5)],'B':[(325,IT,1)],'A':[]}
 NOTE={('B19','D',6):'جرد 18/12: موجود (كان مشطوباً)',('B19','B',1):'لو 350 يطابق تماماً',('B19','C',5):'لو 625 يطابق'}
 CAP={'A':6,'B':6,'C':6,'D':6,'E':6}
 def rack(rk,m):
