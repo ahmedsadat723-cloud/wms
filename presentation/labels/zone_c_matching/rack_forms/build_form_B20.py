@@ -23,11 +23,11 @@ def rack(rk,m):
             else:
                 q=f'{s[0]:,}'; it=s[1]
                 cls='bsl big'+(' p1' if s[2]==1 else ' p2' if s[2]==2 else ' oth')
-                tag={1:'<span class="pr pr1">① الأرجح</span>',2:'<span class="pr pr2">②</span>',0:'<span class="pr pr0">≠</span>'}[s[2]]+'<span class="tk2 on">✔</span>'
+                tag={1:'<span class="pr pr1">① الأرجح</span>',2:'<span class="pr pr2">②</span>',0:'<span class="pr pr0">≠ صنف آخر</span>'}[s[2]]+'<span class="tk2 on">✔</span>'
             boxes+=f'''<div class="{cls}"><div class="hd"><span class="no">{rk}-{l}-{i}</span>{tag}</div>
 <span class="ln it" dir="ltr"><b>Item</b><i class="v it">{it}</i></span>
 <span class="ln q" dir="ltr"><b>Qty</b><i class="v">{q}</i><b class="rc">Recount</b><i></i></span>
-{f'<span class="nt">{note}</span>' if note else ''}</div>'''
+</div>'''
         rows+=f'''<div class="blvl{' ground' if l=='A' else ''}" style="flex:{1 if l=='A' else 1.22}"><div class="lt"><b>{rk}-{l}</b><small>{'أرضي · Floor' if l=='A' else 'مستوى · Level'}<br>{n} أماكن · {n} places</small><span class="cnt">عدد الطبالي · Pallets <u>{cnt}</u></span></div><div class="bslots" style="grid-template-columns:repeat({n},minmax(0,1fr))">{boxes}</div></div>'''
     tot=sum(s[0] for l in m for s in m[l] if s and s[1]==IT); pal=sum(1 for l in m for s in m[l] if s and s[1]==IT)
     return f'''<section class="bpage"><div class="bph"><div class="code"><b>{rk}</b><span>الراك · Rack</span></div>
@@ -80,7 +80,7 @@ body{font-family:Inter,NotoAr,"Segoe UI",Tahoma,"DejaVu Sans",sans-serif;-webkit
 .bsl.big .ln i.v.it{font-size:5.9pt;white-space:normal;text-align:left;line-height:1.15}
 .bsl.big .ln .rc{font-size:6.4pt;color:var(--mut);font-weight:700}
 .bsl .nt{font-size:6.2pt;font-weight:800;color:#b42318;text-align:center}
-.bsl.p1{border:0.9mm solid #c0392b;background:#fdecea}.bsl.p2{background:#f3f7fc}.bsl.oth{background:repeating-linear-gradient(45deg,#fff,#fff 2mm,#eef0f3 2mm,#eef0f3 4mm);border-style:dashed}.bsl.oth .v{color:#5b6475!important}
+.bsl.p1{border:0.9mm solid #c0392b;background:#fdecea}.bsl.p2{background:#f3f7fc}.bsl.oth{background:repeating-linear-gradient(45deg,#fff,#fff 2mm,#eef0f3 2mm,#eef0f3 4mm);border-style:dashed}.bsl.oth .v{color:#5b6475!important}.pr0{background:#6d28d9!important;color:#fff!important}.bsl.oth{border:0.7mm dashed #6d28d9!important;background:repeating-linear-gradient(45deg,#fff,#fff 2mm,#ede9fe 2mm,#ede9fe 4mm)!important}.bw .pr0{background:#000!important}.bw .bsl.oth{border-color:#000!important;background:repeating-linear-gradient(45deg,#fff,#fff 2mm,#ddd 2mm,#ddd 4mm)!important}
 .bsl.empty{background:#fff}
 .tk2.on{display:inline-flex;align-items:center;justify-content:center;font-size:8pt;font-weight:900;color:#1b7f3b}
 .pr{display:inline-block;border-radius:2mm;padding:0 1.4mm;font-size:6.4pt;font-weight:900;line-height:1.5;white-space:nowrap}

@@ -92,14 +92,14 @@ def rack_page(rk,item,disp,strip):
             r=cell.get(i)
             if r is None:
                 boxes+=f'''<div class="bsl big empty"><div class="hd"><span class="no">{rk}-{l}-{i}</span><span class="tk2"></span></div><span class="ln it" dir="ltr"><b>Item</b><i class="v it"></i></span><span class="ln q" dir="ltr"><b>{'Qty' if zb else 'Cartons'}</b><i class="v"></i><b class="rc">Recount</b><i></i></span></div>'''; continue
-            mine=r[3]==item; flag=mine and (('يُعدّ' in r[5]) or ('يُعاد' in r[5]) or ('يُؤكد' in r[5]) or ('يُبحث' in r[5]))
+            mine=r[3]==item; flag=False
             cls='bsl big'+((' p1' if flag else ' p2') if mine else ' oth')
-            tg=('<span class="pr pr1">① يُراجع</span>' if flag else '<span class="pr pr3">✔ الصنف</span>') if mine else '<span class="pr pr0">≠</span>'
+            tg=('<span class="pr pr1">① يُراجع</span>' if flag else '<span class="pr pr3">✔ الصنف</span>') if mine else '<span class="pr pr0">≠ صنف آخر</span>'
             nt=r[5] if mine else ('صنف آخر · '+E(r[5]) if r[5] else 'صنف آخر')
             boxes+=f'''<div class="{cls}"><div class="hd"><span class="no">{rk}-{l}-{i}</span>{tg}<span class="tk2 on">✔</span></div>
 <span class="ln it" dir="ltr"><b>Item</b><i class="v it">{E(r[3])}</i></span>
 <span class="ln q" dir="ltr"><b>{'Qty' if zb else 'Cartons'}</b><i class="v">{r[4]:,}</i><b class="rc">Recount</b><i></i></span>
-{f'<span class="nt">{E(nt)}</span>' if nt else ''}</div>'''
+</div>'''
         rows+=f'''<div class="blvl{' ground' if l=='A' else ''}" style="flex:{1 if l=='A' else 1.22}"><div class="lt"><b>{rk}-{l}</b><small>{'أرضي · Floor' if l=='A' else 'مستوى · Level'}<br>{n} أماكن · {n} places</small><span class="cnt">عدد الطبالي · Pallets <u>{cnt}</u></span></div><div class="bslots" style="grid-template-columns:repeat({n},minmax(0,1fr))">{boxes}</div></div>'''
     mine=[r for r in rs if r[3]==item]; tot=sum(r[4] for r in mine)
     mat=('كرتون وبلاستيك','Cartons &amp; plastic') if zb else ('كرتون','Cartons')
@@ -119,7 +119,7 @@ def build(key):
     vt={'short':('نقص جرد ✖','dn'),'ok':('مطابق تماماً ✔','ok'),'sup':('زيادة مورد ✔','ok')}[v]
     racks=list(dict.fromkeys(r[0] for r in mine))
     code=' · '.join(racks) if len(' · '.join(racks))<=12 else racks[0]+'–'+racks[-1]
-    strip=f'''<div class="strip"><span>استلام المورد للصنف · Supplier receipts <b>{recv:,}</b></span><span>الموجود · Count <b>{cnt:,}</b></span><span>الفرق · Diff <b class="{'dn' if diff<0 else 'up'}" dir="ltr">{diff:+,}</b> <b class="{'dn' if diff<0 else 'up'}">{vt[0]}</b></span><span class="lg"><span class="pr pr3">✔ الصنف</span> <span class="pr pr1">① يُراجع</span> <span class="pr pr0">≠</span> صنف آخر</span></div>'''
+    strip=f'''<div class="strip"><span>استلام المورد للصنف · Supplier receipts <b>{recv:,}</b></span><span>الموجود · Count <b>{cnt:,}</b></span><span>الفرق · Diff <b class="{'dn' if diff<0 else 'up'}" dir="ltr">{diff:+,}</b> <b class="{'dn' if diff<0 else 'up'}">{vt[0]}</b></span><span class="lg"><span class="pr pr3">✔ الصنف</span> <span class="pr pr0">≠ صنف آخر</span></span></div>'''
     drows=''.join(f'<tr><td dir="ltr">{x[0]}{f"<br><small>{x[6]}</small>" if x[6] else ""}</td><td>{x[1]}</td><td>{x[2]}</td><td dir="ltr">{x[3]}</td><td>{x[4]}</td><td><b>{x[5]:,}</b></td></tr>' for x in docs)
     lv=collections.OrderedDict()
     for r in mine:
@@ -139,8 +139,7 @@ def build(key):
         pr=''.join(f'<tr><td><span class="pr {"pr1" if p[0]=="1" else "pr2"}">{"①" if p[0]=="1" else "②"}</span></td><td dir="ltr"><b>{p[1]}</b></td><td>{p[2]}{f"<br><small>{p[4]}</small>" if p[4] else ""}</td><td><b>{p[3]}</b></td><td class="w"></td></tr>' for p in prob)
         box4=f'<div class="box"><h3>4 · احتمالية مكان الفرق · Where is the difference?</h3><table class="pt"><thead><tr><th>#</th><th>الموقع · Location</th><th>السبب · Why</th><th>المتوقع</th><th>إعادة العد · Recount</th></tr></thead><tbody>{pr}</tbody></table></div>'
     else:
-        nl=''.join(f'<li>{n}</li>' for n in notes[:8]) or '<li>لا توجد ملاحظات على المواقع.</li>'
-        box4=f'<div class="box"><h3>4 · ملاحظات المواقع · Location notes</h3><ul class="nl">{nl}</ul><p class="hint">{"الصنف مطابق – لا يوجد فرق يُبحث عنه." if diff==0 else ""}</p></div>'
+        box4=f'<div class="box"><h3>4 · احتمالية مكان الفرق · Where is the difference?</h3><p style="font-size:10pt;margin:2mm 0"><b class="ok">{"الصنف مطابق تماماً – لا يوجد فرق يُبحث عنه." if diff==0 else "زيادة مورد مثبتة بأمر الشراء."}</b></p></div>'
     rate=abs(diff)/recv*100
     summ=f'''<section class="bpage sum"><div class="bph"><div class="code"><b style="font-size:{18 if len(code)<6 else 12}pt">{code}</b><span>الصنف · Item</span></div>
 <div class="ttl"><div class="t1">نموذج تسجيل الراك – ملخص الصنف والمطابقة</div><div class="t2">Item summary &amp; receiving match · {disp}</div></div>
@@ -162,7 +161,7 @@ def build(key):
 <div class="bfoot"><span>ملاحظات · Notes<i></i></span><span>الرافعة · Forklift: ARMAN<i></i></span><span>التوقيع · Signature<i></i></span></div></section>'''
     pages=[summ]+[rack_page(rk,item,disp,strip) for rk in racks if rk!='بدون موقع']
     return pages,(key,disp,recv,cnt,diff,v,racks)
-X='''.pr3{background:#1b7f3b;color:#fff}.bw .pr3{background:#000;color:#fff!important}.dn{color:#b42318}.ok{color:#1b7f3b}.bw .dn,.bw .ok{color:#000!important}
+X='''.pr0{background:#6d28d9!important;color:#fff!important}.bsl.oth{border:0.7mm dashed #6d28d9!important;background:repeating-linear-gradient(45deg,#fff,#fff 2mm,#ede9fe 2mm,#ede9fe 4mm)!important}.bw .pr0{background:#000!important}.bw .bsl.oth{border-color:#000!important;background:repeating-linear-gradient(45deg,#fff,#fff 2mm,#ddd 2mm,#ddd 4mm)!important}.pr3{background:#1b7f3b;color:#fff}.bw .pr3{background:#000;color:#fff!important}.dn{color:#b42318}.ok{color:#1b7f3b}.bw .dn,.bw .ok{color:#000!important}
 .nl{margin:0;padding-inline-start:5mm;font-size:8pt;line-height:1.5}.bph .flds i.v.sm{font-size:7pt;white-space:normal;line-height:1.15;min-width:0}.bph .flds span{min-width:0}'''
 import sys
 out=[]
