@@ -4,7 +4,8 @@ E=html.escape
 F=lambda n:base64.b64encode(open('/home/claude/b/cairo/package/files/'+n,'rb').read()).decode()
 R=[("DARI TENDER CHICKEN BREAST 5 X 2 KG","C1 · C3 · C4 · C5 · C6 · C7",80893,82,"Easternpak 40,000 + Future 40,893",80000,85,"بالت تجميع الكسر <b>893</b> (545 + 735 + 613) غير مسجل<br>ابحث في <bdi>C7-B-2 / B-3 / B-4 / A-4 / A-5</bdi> أو بجوار الراك"),
 ("DARI TENDER CHICKEN BREAST PROFESSIONAL 2 KG","C2 · C7",25630,27,"Easternpak 12,475 + Future 13,155",25655,28,"عدّ الشباب 18/12 · <bdi>C2-A-5</bdi> = 1,000 · <bdi>C7-B-1</bdi> = 255 مؤكد<br>الأرجح بالت الكسر <bdi>C7-B-1</bdi> (المفروض 230)"),
-("DOUX TENDER CHICKEN BREAST 1 KG + 5 X 2 KG (مختلط)","C8",10855,11,"5×2KG 5,875 + 1KG 4,980",10855,12,"—"),
+("DOUX TENDER CHICKEN BREAST 1 KG","C8",4980,5,"4×1000 + 980",4980,6,"<bdi>C8-D</bdi> + <bdi>C8-C-3 / C-4</bdi>"),
+("DOUX TENDER CHICKEN BREAST 5 X 2 KG","C8",5875,6,"5×1000 + 875",5875,6,"<bdi>C8-C-1 / C-2</bdi> + <bdi>C8-B</bdi>"),
 ("DOUX CHEESY CHICKEN STRIPS 12 X 700 G","C9",10823,11,"5×1000+783 · 4×1000+1,040",10823,12,"C9-B-1 (995) محسوب، يُعدّ"),
 ("DOUX SPICY (HOT) STRIPS 700 G","C9",5540,6,"4×1000 · 1000+540",5540,6,"—"),
 ("DOUX EXTRA SPICY STRIPS 12 X 700 G","C10",5043,5,"4×1000+1,043",5043,5,"—"),
@@ -30,7 +31,7 @@ R=[("DARI TENDER CHICKEN BREAST 5 X 2 KG","C1 · C3 · C4 · C5 · C6 · C7",808
 ("DOUX CHICKEN TENDERS 1 KG (Breaded)","—",4822,5,"بالسند: CHICKEN NUGGETS",4822,8,"حدد الموقع"),
 ("DARI BREADED SHRIMP REGULAR 12 X 750 G","—",3150,3,"2×1000+1,150",3150,3,"حدد الموقع"),
 ("DOUX CHICKEN BURGERS 12 X 660 G","—",3070,5,"4×600+670",3070,5,"حدد الموقع")]
-VD={1:('short','نقص جرد','🟡 Easternpak متبقي 3,000 · 🔵 Future +893'),2:('sup','زيادة مورد','🔵 +475 · 🔵 +1,155'),12:('sup','زيادة مورد','🔵 +1,150'),13:('sup','زيادة مورد','🔥 +1,962'),15:('sup','زيادة مورد','🔥 +1,866'),17:('sup','زيادة مورد','🔵 +200'),18:('sup','زيادة مورد','🔥 +1,983'),20:('inv','زيادة جرد','🔵 Easternpak +600 · 🟡 Future متبقي 2,870'),22:('sup','زيادة مورد','🟢 Easternpak · 🔥 Future +2,553'),23:('short','نقص جرد','🔵 +250 · 🔵 +950'),24:('sup','زيادة مورد','🔵 +350'),25:('sup','زيادة مورد','🟢 مطابق بدون زيادة · بقرار أحمد')}
+VD={1:('short','نقص جرد','🟡 Easternpak متبقي 3,000 · 🔵 Future +893'),2:('sup','زيادة مورد','🔵 +475 · 🔵 +1,155'),13:('sup','زيادة مورد','🔵 +1,150'),14:('sup','زيادة مورد','🔥 +1,962'),16:('sup','زيادة مورد','🔥 +1,866'),18:('sup','زيادة مورد','🔵 +200'),19:('sup','زيادة مورد','🔥 +1,983'),21:('inv','زيادة جرد','🔵 Easternpak +600 · 🟡 Future متبقي 2,870'),23:('sup','زيادة مورد','🟢 Easternpak · 🔥 Future +2,553'),24:('short','نقص جرد','🔵 +250 · 🔵 +950'),25:('sup','زيادة مورد','🔵 +350'),26:('sup','زيادة مورد','🟢 مطابق بدون زيادة · بقرار أحمد')}
 NOT=[("DARI TENDER CHICKEN BREAST 10 X 1 KG",8550,9)]
 rows=[];tr=tk=ok=0;SUP=[];INV=[];SH=[]
 for i,(n,l,rq,rp,de,kq,kp,ch) in enumerate(R,1):
@@ -65,7 +66,7 @@ tfoot{display:table-row-group} tfoot td{background:#d9e1f2;font-weight:700} h3{f
 <tbody>{"".join(rows)}</tbody><tfoot><tr><td></td><td class="n">TOTAL · الإجمالي</td><td></td><td class="q">{tr:,}</td><td></td><td></td><td class="q">{tk:,}</td><td></td><td class="q d">{tk-tr:+,}</td><td></td><td class="q sp">{sum(SUP):+,}</td><td></td><td></td></tr></tfoot></table>
 <h3>أصناف مستلمة لم تُعدّ بعد (خارج الإجمالي)</h3>
 <table><thead><tr><th>#</th><th>الصنف · Item</th><th>المستلم كرتون</th><th>بالت</th><th>ملاحظة</th></tr></thead><tbody>{nrows}</tbody></table>
-<div class="nt">• <b>قاعدة الحكم (أحمد 18/12):</b> الراك = الفاتورة ← مطابق · الراك أكثر والصنف «مطابق بزيادة» عن أمر الشراء ← <b>زيادة مورد</b> · الراك أكثر والصنف لم يتجاوز أمر الشراء ← <b>زيادة جرد</b> · الراك أقل ← <b>نقص جرد</b>.<br>• رقم المستلم من فواتير وأذونات المورد كما هي · رموز أمر الشراء: 🟢 مطابق · 🔵 بزيادة · 🔥 زيادة ضخمة · 🟡 متبقي · بالتات القص تزيد عدد البالتات ولا تُعتبر فرقاً · مراجعات 18/12: #2 · #16 · #17 · #18 · #20 · #21 · #23.</div>
+<div class="nt">• <b>قاعدة الحكم (أحمد 18/12):</b> الراك = الفاتورة ← مطابق · الراك أكثر والصنف «مطابق بزيادة» عن أمر الشراء ← <b>زيادة مورد</b> · الراك أكثر والصنف لم يتجاوز أمر الشراء ← <b>زيادة جرد</b> · الراك أقل ← <b>نقص جرد</b>.<br>• رقم المستلم من فواتير وأذونات المورد كما هي · رموز أمر الشراء: 🟢 مطابق · 🔵 بزيادة · 🔥 زيادة ضخمة · 🟡 متبقي · بالتات القص تزيد عدد البالتات ولا تُعتبر فرقاً · مراجعات 18/12: #2 · #3 · #4 · #17 · #18 · #19 · #21 · #22 · #24 · C8 مفصول حسب الحجم (1 KG / 5×2 KG).</div>
 <div class="sig"><span>أعدها · Prepared: أحمد سادات</span><span>المراجع · Reviewer: <i></i></span><span>التوقيع · Signature: <i></i></span><span>التاريخ · Date: <i></i></span></div></body></html>'''
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);g=b.new_page();g.set_content(doc);g.evaluate('document.fonts.ready');g.wait_for_timeout(400);g.pdf(path='Zone_C_B_Shortages_Discrepancies_v11_2026-12-18.pdf',prefer_css_page_size=True,print_background=True);b.close()
